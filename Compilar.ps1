@@ -50,10 +50,14 @@ if (!$SdkRoot -and !(Test-Path "$PSScriptRoot/plugin/res/demo.bvf")) {throw "Gen
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'plugin') -Destination "$root\plugins\bvvolume" -Recurse
 Set-Content -LiteralPath "$root\plugins\project\projectdefinition.txt" -Encoding ASCII -Value @('Platform=Win64','Type=Solution','Solution=plugins/bvvolume')
 Write-Host "Directorio de compilacion $root"
-& $ProjectTool "g_updateproject=$root"
-if ($LASTEXITCODE -ne 0) { Write-Warning "Project Tool devolvio $LASTEXITCODE" }
+$proc = Start-Process -FilePath $ProjectTool -ArgumentList ('g_updateproject="' + $root + '"') -WorkingDirectory (Split-Path $ProjectTool) -Wait -PassThru -NoNewWindow
+Write-Host "Project Tool termino con codigo $($proc.ExitCode)"
 $sln = "$root\plugins\project\plugins.sln"
-if (!(Test-Path $sln)) { throw "Falta plugins.sln." }
+if (!(Test-Path $sln)) {
+  Get-ChildItem "$root\plugins\project" | Select-Object -ExpandProperty Name
+  $sln = Get-ChildItem "$root\plugins" -Recurse -File -Filter '*.sln' | Select-Object -First 1 -ExpandProperty FullName
+  if (!$sln) {throw "Falta plugins.sln."}
+}
 $cfg = Select-String -Path $sln -Pattern '^\s*Release\|([^ =]+)\s*=' | Select-Object -First 1
 if (!$cfg) { throw "Configuracion Release ausente." }
 $platform = $cfg.Matches[0].Groups[1].Value

@@ -9,7 +9,7 @@ function Unpack([string]$zip,[string]$folder) {
   if ($LASTEXITCODE) {throw "No se pudo extraer $zip"}
 }
 Unpack "$base\sdk.zip" "$base\files"
-Get-ChildItem "$base\files" -Depth 1 | Select-Object -First 35 -ExpandProperty FullName
+Get-Content "$base\files\generate_solution_win.bat" | Select-String "kernel_app|updateproject"
 foreach ($i in 1..3) {
   $pt = Get-ChildItem "$base\files" -File -Recurse -Filter kernel_app_64bit.exe | Select-Object -First 1
   $header = Get-ChildItem "$base\files" -File -Recurse -Filter operatingsystem.h | Where-Object { $_.FullName -like '*frameworks\cinema.framework\source\operatingsystem.h' } | Select-Object -First 1

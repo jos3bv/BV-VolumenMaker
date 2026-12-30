@@ -8,8 +8,10 @@ CONTAINER Tbvsource
     {
       DEFAULT 1;
       BOOL BVS_ON {  }
+      LONG BVS_ROLE { CYCLE { BVS_ROLE_OPT0; BVS_ROLE_OPT1; } }
       LONG BVS_MODE { CYCLE { BVS_MODE_OPT0; BVS_MODE_OPT1; BVS_MODE_OPT2; BVS_MODE_OPT3; } }
       REAL BVS_RADIUS { MIN 0.65; MAX 32; }
+      REAL BVS_THICK { MIN 1; MAX 12; }
     }
     GROUP BVS_FORCE
     {
@@ -22,6 +24,9 @@ CONTAINER Tbvsource
       REAL BVS_DENSITY { MIN 0; MAX 8; }
       REAL BVS_HEAT { MIN 0; MAX 8; }
       REAL BVS_FUEL { MIN 0; MAX 5; }
+      BOOL BVS_LIMIT {  }
+      LONG BVS_FROM { MIN -100000; MAX 100000; }
+      LONG BVS_TO { MIN -100000; MAX 100000; }
     }
   }
 }

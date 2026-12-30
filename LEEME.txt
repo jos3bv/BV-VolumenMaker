@@ -1,8 +1,8 @@
 Para compilar localmente desde GitHub genera primero la muestra en una consola de desarrollo x64 de Visual Studio desde la raiz del repositorio.
-cl /std:c++17 /EHsc /O2 tests\orbit.cpp plugin\source\volume.cpp /Fe:prueba.exe
+cl /std:c++17 /EHsc /O2 tests\orbit.cpp plugin\source\volume.cpp plugin\source\pressure.cpp /Fe:prueba.exe
 prueba.exe plugin\res\demo.bvf solo-cache
 
-BV Volume 0.3.0 | Cinema 4D 2025.1.1 | Windows x64
+BV Volume 0.4.0 | Cinema 4D 2025.1.1 | Windows x64
 ==================================================
 Proyecto fuente. El ZIP no contiene un .xdl64 precompilado.
 El SDK de la instalación debe indicar API_VERSION 2025100.
@@ -26,7 +26,7 @@ Compilación en Windows
    a Solution en plugins/project/projectdefinition.txt. Compila plugins.sln
    en modo Release desde Visual Studio.
 6. Si la compilación termina, copia solo la carpeta resultante con el .xdl64
-   y res a plugins y reinicia Cinema 4D. Los IDs 1069581 a 1069587 son
+   y res a plugins y reinicia Cinema 4D. Los IDs 1069581 a 1069589 son
    provisionales y deben reemplazarse antes de una distribución pública.
 
 Para usar el plugin, consulta README.md.

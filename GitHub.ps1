@@ -54,3 +54,4 @@ Copy-Item $out.FullName dist/BVVolume -Recurse
 $xdl = Get-ChildItem dist/BVVolume -Filter '*.xdl64' | Select-Object -First 1
 if (!$xdl -or $xdl.Length -lt 1024 -or (Get-Item dist/BVVolume/res/demo.bvf).Length -ne 3670016) {throw 'Paquete incompleto'}
 Get-ChildItem dist/BVVolume
+Copy-Item "$PSScriptRoot\README.md" "dist\BVVolume\LEEME.md"

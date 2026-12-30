@@ -49,4 +49,17 @@ STRINGTABLE Obvgrid
  BVG_GLOW "Intensity";
  BVG_THRESH "Temperature threshold";
  BVG_FLAME "Fire tint";
+ BVG_VOXEL "Voxel size";
+ BVG_ADAPT "Adaptive container";
+ BVG_MARGIN "Padding in voxels";
+ BVG_FIRST "Start frame";
+ BVG_GPU "Pressure solver";
+ BVG_GPU_OPT0 "CPU";
+ BVG_GPU_OPT1 "GPU - Direct3D 11";
+ BVG_LIGHT "Light direction";
+ BVG_BRIGHT "Light brightness";
+ BVG_CORE "Hot core color";
+ BVG_RANGE "Temperature range";
+ BVG_WINDY "Wind Y";
+ BVG_ACTIVE "Show active region";
 }

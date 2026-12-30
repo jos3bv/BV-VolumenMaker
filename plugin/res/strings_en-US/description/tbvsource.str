@@ -16,4 +16,11 @@ STRINGTABLE Tbvsource
  BVS_DENSITY "Density";
  BVS_HEAT "Temperature";
  BVS_FUEL "Fuel";
+ BVS_ROLE "Type";
+ BVS_ROLE_OPT0 "Fluid Emitter";
+ BVS_ROLE_OPT1 "Collision Object";
+ BVS_THICK "Collision shell in voxels";
+ BVS_LIMIT "Limit emission to frame range";
+ BVS_FROM "Start";
+ BVS_TO "End";
 }

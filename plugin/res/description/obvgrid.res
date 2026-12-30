@@ -10,12 +10,17 @@ CONTAINER Obvgrid
       REAL BVG_WIDTH { MIN 0.01; UNIT METER; }
       REAL BVG_HEIGHT { MIN 0.01; UNIT METER; }
       REAL BVG_DEPTH { MIN 0.01; UNIT METER; }
+      REAL BVG_VOXEL { MIN 0.001; UNIT METER; }
+      BOOL BVG_ADAPT {  }
+      LONG BVG_MARGIN { MIN 3; MAX 48; }
       BOOL BVG_BOUNDS {  }
+      BOOL BVG_ACTIVE {  }
     }
   }
   GROUP BVG_FILES
   {
     FILENAME BVG_CACHE { FIT_H; SCALE_H; }
+      LONG BVG_FIRST { MIN -100000; MAX 100000; }
     LONG BVG_COUNT { MIN 1; MAX 1000; }
     LONG BVG_WARM { MIN 0; MAX 300; }
     BUTTON BVG_PANEL {  }
@@ -26,12 +31,14 @@ CONTAINER Obvgrid
     {
       DEFAULT 1;
       LONG BVG_ITERS { MIN 2; MAX 60; }
+      LONG BVG_GPU { CYCLE { BVG_GPU_OPT0; BVG_GPU_OPT1; } }
       REAL BVG_LIFT { MIN -3; MAX 5; }
     }
     GROUP BVG_VELOCITY
     {
       DEFAULT 1;
       REAL BVG_WIND { MIN -4; MAX 4; }
+      REAL BVG_WINDY { MIN -4; MAX 4; }
       REAL BVG_WINDZ { MIN -4; MAX 4; }
       REAL BVG_TURB { MIN 0; MAX 5; }
       REAL BVG_CURL { MIN 0; MAX 1; }
@@ -70,14 +77,18 @@ CONTAINER Obvgrid
       DEFAULT 1;
       REAL BVG_OPACITY { MIN 0; MAX 8; }
       COLOR BVG_TINT {  }
+      VECTOR BVG_LIGHT { UNIT REAL; }
       REAL BVG_SHADOW { MIN 0; MAX 5; }
+      REAL BVG_BRIGHT { MIN 0; MAX 12; }
     }
     GROUP BVG_FIRE
     {
       DEFAULT 1;
       REAL BVG_GLOW { MIN 0; MAX 8; }
       REAL BVG_THRESH { MIN 0; MAX 5; }
+      REAL BVG_RANGE { MIN 0.01; MAX 10; }
       COLOR BVG_FLAME {  }
+      COLOR BVG_CORE {  }
     }
   }
 }

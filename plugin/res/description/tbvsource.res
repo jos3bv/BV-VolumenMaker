@@ -2,12 +2,26 @@ CONTAINER Tbvsource
 {
  NAME Tbvsource;
  INCLUDE Tbase;
- GROUP ID_TAGPROPERTIES
- {
-  BOOL BVS_ON {  }
-  BOOL BVS_VERTICES {  }
-  REAL BVS_RADIUS { MIN 0.5; MAX 32; }
-  REAL BVS_DENSITY { MIN 0; MAX 10; }
-  REAL BVS_HEAT { MIN 0; MAX 10; }
- }
+  GROUP BVS_EMIT
+  {
+    GROUP BVS_BASIC
+    {
+      DEFAULT 1;
+      BOOL BVS_ON {  }
+      LONG BVS_MODE { CYCLE { BVS_MODE_OPT0; BVS_MODE_OPT1; BVS_MODE_OPT2; BVS_MODE_OPT3; } }
+      REAL BVS_RADIUS { MIN 0.65; MAX 32; }
+    }
+    GROUP BVS_FORCE
+    {
+      DEFAULT 1;
+      VECTOR BVS_SPEED { UNIT REAL; }
+    }
+    GROUP BVS_CHANNELS
+    {
+      DEFAULT 1;
+      REAL BVS_DENSITY { MIN 0; MAX 8; }
+      REAL BVS_HEAT { MIN 0; MAX 8; }
+      REAL BVS_FUEL { MIN 0; MAX 5; }
+    }
+  }
 }

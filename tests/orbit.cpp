@@ -14,6 +14,13 @@ int main(int argc,char**argv){
  assert(integrate(grid,sh,front,d,100).tr==1);
  assert(std::fabs(integrate(grid,sh,side,dx,300).tr-integrate(grid,sh,front,d,300).tr)<.0001);
  solver.reset();
+ solver.emit(31.5f,8,31.5f,4,0,1,1);
+ Settings burst;
+ burst.rate=.5f;burst.heat=1.5f;
+ solver.advance(0,burst);
+ const auto& hot=solver.a[8*S+31*W+31];
+ assert(hot.d>0 && hot.f>0 && hot.f<.51f && hot.t>1);
+ solver.reset();
  solver.emit(31.5,8,31.5,8,.85f,1.4f);
  for(int i=0;i<64;i++) solver.advance(i,Settings{});
  solver.snapshot(grid);

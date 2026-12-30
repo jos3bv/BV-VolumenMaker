@@ -1,9 +1,19 @@
 STRINGTABLE Tbvsource
 {
  Tbvsource "BV Emitter";
- BVS_ON "Activo";
- BVS_VERTICES "Usar vertices";
- BVS_RADIUS "Radio en voxeles";
- BVS_DENSITY "Densidad";
- BVS_HEAT "Temperatura";
+ BVS_EMIT "Emitter";
+ BVS_BASIC "General";
+ BVS_ON "Emitter active";
+ BVS_MODE_OPT0 "Auto surface / particles";
+ BVS_MODE_OPT1 "Surface";
+ BVS_MODE_OPT2 "Vertices";
+ BVS_MODE_OPT3 "Axis";
+ BVS_MODE "Source";
+ BVS_RADIUS "Radius in voxels";
+ BVS_FORCE "Velocity";
+ BVS_SPEED "Velocity in voxels per step";
+ BVS_CHANNELS "Channels";
+ BVS_DENSITY "Density";
+ BVS_HEAT "Temperature";
+ BVS_FUEL "Fuel";
 }

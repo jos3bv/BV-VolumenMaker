@@ -1,17 +1,25 @@
-# BV VolumenMaker
+# BV VolumenMaker 0.3.0
 
-Prototipo de simulación y render volumétrico para Cinema 4D 2025.1.1 en Windows x64. Incluye un contenedor, una etiqueta de emisión, un material volumétrico y caché de densidad y temperatura.
+Prototipo nativo para Cinema 4D 2025.1.1, Windows x64, motor Estándar. La compilación de GitHub Actions genera un paquete con la carpeta BVVolume y una caché de prueba.
 
-## Compilación
+## Instalación y prueba
 
-GitHub Actions descarga el SDK C++ de Maxon 2025.1, genera la muestra 3D y compila el plugin con Visual Studio. Una ejecución correcta publica el paquete BV-VolumenMaker en la sección Actions. La compilación por sí sola no verifica el render dentro de Cinema 4D.
+1. Cierra Cinema 4D. Si tienes una versión anterior, muévela fuera de las carpetas de plugins. Extrae el ZIP de Actions y copia BVVolume completa en plugins.
+2. Abre Cinema 4D. Con Mayús+C busca **BV | Prueba Estandar**. El comando abre una escena nueva con una cámara y un volumen estático para probar con Mayús+R.
+3. Para una animación abre **BV | Simulation Window**. Desde esa escena puedes usar Start Simulation con el nulo emisor de ejemplo. Guarda la caché con un nombre nuevo. Pause y Resume conservan el estado en memoria. Stop finaliza y vincula los cuadros completos disponibles.
+4. Para partir de cero usa Create Container en una escena nueva y selecciona tu propia fuente antes de pulsar Add Emitter. Prueba una esfera de radio 15 en Y 40 dentro del contenedor. Si la malla tapa el humo, desactiva su visibilidad en render o usa un nulo como fuente. Selecciona Estándar antes del render final.
 
-## Prueba en Cinema 4D
+## Controles
 
-Extrae el paquete y copia la carpeta BVVolume con su archivo .xdl64 y res dentro de plugins. Reinicia Cinema 4D. Usa Mayús+C para buscar **BV | Prueba Estandar** y Mayús+R para renderizar. El comando usa una nueva escena. El comando **BV | Simular** calcula una secuencia desde cero en un archivo .bvf nuevo.
+- Container ajusta el tamaño físico X, Y y Z. La grilla usa 64 × 112 × 64 celdas. La base queda en el eje del objeto.
+- Cache elige el archivo de reproducción, duración y pasos previos. Cada cuadro ocupa 3,5 MiB. Usa otro nombre al recalcular. No muevas ni elimines el contenedor durante el cálculo.
+- Simulation controla flotabilidad, viento, turbulencia, vorticidad, enfriamiento, disipación, ignición y combustión simplificada.
+- Viewport Preview ofrece Shaded, Density, Temperature y Voxel points. La vista se calcula desde la cámara del editor y se superpone al visor sin resolver la oclusión de otras mallas. Baja la resolución si el visor responde lento.
+- Rendering permite ajustar opacidad, tinte, autosombra, intensidad del fuego y detalle sin recalcular la caché. Los controles del material de entorno se aplican adicionalmente al render final.
+- La etiqueta BV Emitter usa superficies trianguladas, vértices, ejes o partículas clásicas. El modo automático utiliza la primera malla evaluada disponible o el eje. El radio es el grosor del pincel en celdas. Para un nulo prueba 6 a 8. Las mallas densas y los radios grandes aumentan el tiempo de cálculo.
 
-## Alcance
+## Límites
 
-Grilla de 64 × 112 × 64, CPU, un contenedor por escena. Los controles de emisión admiten ejes, vértices y partículas clásicas. El editor muestra muestras de la grilla. La integración del volumen en el motor Estándar requiere validación en el programa. Los identificadores de desarrollo son provisionales. Consulta LEEME.txt para más detalles.
+Un contenedor por escena. Cálculo por CPU, un paso por cuadro desde el cuadro 0. El panel se actualiza entre pasos. Sin colisiones, GPU ni resolución adaptativa. La caché BVF registra densidad y temperatura. El combustible solo interviene durante la simulación. Las cachés de terceros no son compatibles. Usa escenas nuevas para probar la actualización. Las pruebas automáticas cubren el núcleo C++ y el empaquetado. La interfaz y el render dentro de Cinema 4D requieren verificación manual.
 
-El SDK y las herramientas pertenecen a Maxon y se obtienen desde su [portal de desarrollo](https://developers.maxon.net/downloads/).
+Los identificadores de desarrollo son provisionales. Para compilar localmente consulta LEEME.txt.

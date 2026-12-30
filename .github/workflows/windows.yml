@@ -27,7 +27,7 @@ jobs:
         run: ./GitHub.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: BV-VolumenMaker-0.2.1-C4D-2025.1.1-Win64
+          name: BV-VolumenMaker-0.3.0-C4D-2025.1.1-Win64
           path: dist/
           if-no-files-found: error
           retention-days: 30

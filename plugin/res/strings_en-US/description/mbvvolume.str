@@ -1,0 +1,7 @@
+STRINGTABLE Mbvvolume
+{
+ Mbvvolume "BV Volume";
+ BVM_DENSITY "Opacidad de humo";
+ BVM_FIRE "Intensidad de fuego";
+ BVM_STEP "Paso del rayo";
+}

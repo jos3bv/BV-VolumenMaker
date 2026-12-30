@@ -1,0 +1,8 @@
+#ifndef MBVVOLUME_H
+#define MBVVOLUME_H
+enum {
+ BVM_DENSITY = 21000,
+ BVM_FIRE = 21001,
+ BVM_STEP = 21002,
+};
+#endif

@@ -1,0 +1,6 @@
+Platform=Win64;Linux
+Type=DLL
+APIS=cinema.framework;core.framework;math.framework;mesh_misc.framework
+C4D=true
+stylecheck.level=0
+ModuleId=cl.josebv.volume

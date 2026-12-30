@@ -1,0 +1,83 @@
+Para compilar localmente desde GitHub genera primero la muestra en una consola de desarrollo x64 de Visual Studio desde la raiz del repositorio.
+cl /std:c++17 /EHsc /O2 tests\orbit.cpp plugin\source\volume.cpp /Fe:prueba.exe
+prueba.exe plugin\res\demo.bvf solo-cache
+
+BV Volume 0.2.1 | Cinema 4D 2025.1.1 | Windows x64
+==================================================
+Proyecto fuente. El ZIP no contiene un .xdl64 precompilado.
+El SDK de la instalación debe indicar API_VERSION 2025100.
+
+Compilación en Windows
+1. Extrae este proyecto a una carpeta corta, por ejemplo C:\BVVolume021.
+2. Usa Visual Studio 2022 con Desarrollo para el escritorio con C++ y SDK
+   de Windows. El script también reconoce las herramientas de VS 2019.
+3. Deja el sdk.zip de tu instalación sin extraer junto a Compilar.cmd.
+   También se busca en la carpeta estándar de Cinema 4D 2025.
+4. Descarga el SDK C++ extendido oficial de Maxon 2025.1.0 en
+   https://developers.maxon.net/downloads/Cinema_4D_CPP_SDK_2025_1_0.zip
+   De ese SDK extrae la carpeta del Project Tool de Windows con sus archivos
+   auxiliares a una subcarpeta de BVVolume021. Debe quedar una sola copia
+   de kernel_app_64bit.exe debajo de BVVolume021. El sdk.zip incluido en
+   Cinema 4D no contiene esta herramienta.
+5. Ejecuta Compilar.cmd. No modifica tu instalación ni instala dependencias.
+   Si Windows impide ejecutar scripts, respeta la configuración del equipo.
+   También puedes generar la solución con el Project Tool en una copia del SDK,
+   copiando antes plugin a plugins/bvvolume y agregando plugins/bvvolume
+   a Solution en plugins/project/projectdefinition.txt. Compila plugins.sln
+   en modo Release desde Visual Studio.
+6. Si la compilación termina, copia solo la carpeta resultante con el .xdl64
+   y res a plugins y reinicia Cinema 4D. Los IDs 1069581 a 1069586 son
+   provisionales y deben reemplazarse antes de una distribución pública.
+
+Primera prueba
+Busca BV | Prueba Estandar con Mayús+C. El comando abre una escena aparte
+con la caché res/demo.bvf, cámara y motor Estándar. Renderiza con Mayús+R.
+Cambia el ángulo de la cámara para comprobar que se mantiene el volumen.
+La escena de prueba contiene un solo cuadro de simulación. Usa BV | Simular
+para calcular una secuencia nueva. No sobrescribas la muestra.
+
+Validación
+El procesador de fuentes del SDK y el compilador C++ de Linux se usaron
+para comprobar el adaptador y el núcleo. Se probaron la transmitancia,
+la oclusión por distancia y la integración lateral. Quedan pendientes la
+compilación con MSBuild, la ejecución de los scripts para Windows y las
+pruebas de interfaz y render dentro de Cinema 4D 2025.1.1.
+
+Configuración manual y simulación
+1. Abre una escena vacía. Activa el motor Estándar. Busca BV | Crear sistema
+   con Mayús+C. El comando añade un contenedor y un nulo emisor con etiqueta,
+   un entorno y un material volumétrico asignado al entorno.
+2. En BV Container, apunta Cache BVF al archivo demo.bvf incluido. El volumen
+   mide 200 por 350 por 200 unidades y nace en el origen. Encuadra el centro
+   en Y 175. En el editor deben aparecer muestras de color. Renderiza desde
+   dos direcciones, por ejemplo frontal y lateral. Para probar oclusión,
+   interpón un objeto opaco delante de una parte del humo.
+3. En el material ajusta opacidad del humo, intensidad del fuego y paso del
+   rayo sin volver a simular. El efecto tiene una aproximación de luz fija.
+4. Para calcular tu propia animación, cambia los ajustes del contenedor y
+   la etiqueta BV Emitter. El comando BV | Simular pide una ruta nueva .bvf.
+   Calcula desde el cuadro 0 y restaura el tiempo. Esc se comprueba entre
+   cuadros. Una cancelación puede dejar un archivo parcial sin vincular.
+   Si usas un sistema de partículas clásico, mueve la etiqueta al emisor y
+   desactiva la etiqueta del nulo inicial. Para un polígono editable, activa
+   Usar vértices en la etiqueta. Las primitivas sin convertir emiten desde el eje.
+5. Mantén la caché junto al proyecto. El formato guarda por cuadro 64 × 112
+   × 64 pares de flotantes de 32 bits con densidad y temperatura en orden
+   X, Z, Y. Ocupa 3,5 MiB por cuadro y 168 MiB para 48 cuadros. Fuera del
+   intervalo se mantiene el extremo más cercano.
+
+Alcance
+Un contenedor por escena. Emisión esférica en ejes, vértices o posiciones
+de partículas clásicas. No voxeliza superficies continuas. Los puntos del
+editor muestran muestras de la grilla. El material integra el campo por
+rayo en CalcVolumetric. No hay planos, texturas de cuadro ni mallas de brasas.
+Sin colisiones, combustible, GPU, pausa/reanudación, iluminación desde luces
+de escena ni compatibilidad con cachés propietarias. El archivo .bvf guarda
+campos para render, no el estado de velocidad para reanudar simulaciones.
+El cálculo ocupa el hilo principal. Para la primera prueba usa pocos cuadros.
+
+Prueba independiente del núcleo con GCC
+g++ -std=c++17 -O3 -fopenmp tests/orbit.cpp plugin/source/volume.cpp -o orbit
+./orbit
+Con una ruta adicional genera un BVF y envía 96 imágenes RGB24 de 320 × 416
+a la salida estándar. El video de referencia fue codificado a 24 fps.

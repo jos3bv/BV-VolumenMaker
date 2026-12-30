@@ -1,0 +1,14 @@
+STRINGTABLE Obvgrid
+{
+ Obvgrid "BV Container";
+ BVG_WIDTH "Ancho del contenedor";
+ BVG_COUNT "Fotogramas desde cero";
+ BVG_WARM "Pasos previos";
+ BVG_LIFT "Flotabilidad";
+ BVG_WIND "Viento X";
+ BVG_TURB "Turbulencia";
+ BVG_COOL "Enfriamiento";
+ BVG_LOSS "Disipacion";
+ BVG_SHOW "Mostrar muestras";
+ BVG_CACHE "Cache BVF";
+}

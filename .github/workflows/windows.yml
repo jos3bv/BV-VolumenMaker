@@ -1,0 +1,33 @@
+name: BV Volume Win64
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar el simulador y generar la muestra
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\VsDevCmd.bat" -arch=x64
+          if errorlevel 1 exit /b 1
+          cl /nologo /std:c++17 /EHsc /O2 /D_CRT_SECURE_NO_WARNINGS tests\orbit.cpp plugin\source\volume.cpp /Fe:prueba.exe
+          if errorlevel 1 exit /b 1
+          prueba.exe plugin\res\demo.bvf solo-cache
+          if errorlevel 1 exit /b 1
+      - name: Preparar SDK y compilar
+        shell: pwsh
+        run: ./GitHub.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BV-VolumenMaker-0.2.1-C4D-2025.1.1-Win64
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30

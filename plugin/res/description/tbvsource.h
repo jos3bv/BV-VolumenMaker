@@ -1,0 +1,10 @@
+#ifndef TBVSOURCE_H
+#define TBVSOURCE_H
+enum {
+ BVS_ON = 21000,
+ BVS_VERTICES = 21001,
+ BVS_RADIUS = 21002,
+ BVS_DENSITY = 21003,
+ BVS_HEAT = 21004,
+};
+#endif

@@ -1,0 +1,9 @@
+STRINGTABLE Tbvsource
+{
+ Tbvsource "BV Emitter";
+ BVS_ON "Activo";
+ BVS_VERTICES "Usar vertices";
+ BVS_RADIUS "Radio en voxeles";
+ BVS_DENSITY "Densidad";
+ BVS_HEAT "Temperatura";
+}

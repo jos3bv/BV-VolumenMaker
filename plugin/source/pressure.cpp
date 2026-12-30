@@ -8,6 +8,7 @@
 #include <d3d11.h>
 #include <d3dcompiler.h>
 #include <cstring>
+#include <cstdio>
 #include <new>
 #pragma comment(lib,"d3d11.lib")
 #pragma comment(lib,"d3dcompiler.lib")
@@ -63,6 +64,7 @@ struct Compute{
   if(FAILED(hr))return false;
   ID3DBlob* code=nullptr;ID3DBlob* errors=nullptr;
   hr=D3DCompile(program,sizeof(program)-1,nullptr,nullptr,nullptr,"iterate","cs_5_0",D3DCOMPILE_OPTIMIZATION_LEVEL3,0,&code,&errors);
+  if(test&&errors)std::fprintf(stderr,"%s",static_cast<const char*>(errors->GetBufferPointer()));
   release(errors);
   if(FAILED(hr)){release(code);return false;}
   hr=device->CreateComputeShader(code->GetBufferPointer(),code->GetBufferSize(),nullptr,&shader);

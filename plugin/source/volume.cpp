@@ -205,8 +205,7 @@ Pixel integrate(const Frame& f,const Shade& sh,const double o[3],const double d[
   if(sh.mode==1||sh.mode==2){
    float value=sh.mode==1?v.d:v.t;
    float a1=1-std::exp(-value*dt*.33f);
-   float coreMix=clamp((h-.65f)*2.8f);
-  p.r+=p.tr*a1;p.g+=p.tr*a1*(sh.mode==1?1:clamp(value));
+   p.r+=p.tr*a1;p.g+=p.tr*a1*(sh.mode==1?1:clamp(value));
    p.b+=p.tr*a1*(sh.mode==1?1:clamp(value-1));p.tr*=1-a1;continue;
   }
   float h=clamp((v.t-sh.threshold)/maxf(sh.range,.01f))*sh.fire;

@@ -21,6 +21,31 @@ if (!$pt -or !$header) {throw "No se encontro la herramienta o el SDK. Project T
 $root = $header.Directory.Parent.Parent.Parent.FullName
 Write-Host "Maxon SDK $root | Project Tool $pt"
 if ((Get-Content $header.FullName -Raw) -notmatch '#define\s+API_VERSION\s+2025100\b') {throw 'API incorrecta'}
+$tools = $pt.Directory.FullName
+Get-ChildItem $tools | Select-Object -ExpandProperty Name
+$dump = Get-ChildItem "$env:ProgramFiles\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+$deps = @($pt)
+$done = @{}
+while ($deps.Count -gt 0) {
+  $exe = $deps[0]
+  $deps = @($deps | Select-Object -Skip 1)
+  if ($done[$exe.Name]) {continue}
+  $done[$exe.Name] = $true
+  foreach ($line in (& $dump.FullName /dependents $exe.FullName)) {
+    if ($line.Trim() -notmatch '^[a-zA-Z0-9._-]+\.dll$') {continue}
+    $name = $line.Trim()
+    Write-Host "$($exe.Name) uses $name"
+    if (Test-Path "$tools\$name") { $deps += @(Get-Item "$tools\$name"); continue }
+    if ($name -match '^(api-ms|ext-ms)' -or (Test-Path "$env:windir\System32\$name")) {continue}
+    Write-Host "Buscar dependencia $name"
+    $local = Get-ChildItem "$base\files","$env:ProgramFiles\Microsoft Visual Studio\2022\Enterprise\VC\Redist" -Recurse -Filter $name -File | Where-Object { $_.FullName -notmatch 'x86\\|arm64\\|win32\\' } | Select-Object -First 1
+    if ($local) {
+      Write-Host "Dependencia del SDK o VS localizada $local"
+      Copy-Item $local.FullName "$tools\$name"
+      $deps += @(Get-Item "$tools\$name")
+    } else {Write-Warning "Ausente $name"}
+  }
+}
 & "$PSScriptRoot\Compilar.ps1" -SdkRoot $root -ProjectTool $pt.FullName
 $out = Get-ChildItem $PSScriptRoot -Directory -Filter 'BVVolume_2025.1.1_*' | Select-Object -First 1
 if (!$out) {throw 'Sin paquete'}
